@@ -1,0 +1,39 @@
+{
+  "name": "lowcode",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "run client": "pnpm --filter client run dev",
+    "run server": "pnpm --filter server run start:dev",
+    "run release": "pnpm --filter release run dev",
+    "build client": "pnpm --filter client run build:prod",
+    "build server": "pnpm --filter server run build",
+    "build release": "pnpm --filter release run build",
+    "build share": "pnpm --filter share run build",
+    "start server": "pnpm --filter server run start:prod",
+    "start release": "pnpm --filter release run start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/lodash": "^4.17.26",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "antd": "6.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "pnpm": "12.11.2"
+  }
+}

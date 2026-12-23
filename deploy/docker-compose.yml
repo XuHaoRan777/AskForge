@@ -1,0 +1,82 @@
+# lowcode 三端。服务器只运行本机打好的镜像，不在服务器上构建。
+#
+# 服务器目录 /home/apps/lowcode/（全部平铺，与本文件同级）：
+#   docker-compose.yml  .env  lowcode-api.tar  lowcode-web.tar  lowcode-release.tar
+#
+# 本项目不映射任何宿主机端口。宿主机 80/443 由服务器上独立的共享边缘代理 edge-caddy 独占
+# （/home/apps/edge-caddy），它经外部网络 uc-docker-net-shared 把三个域名都转发到 lowcode-web:80，
+# 证书也由它申请和保存。lowcode-web 的 Nginx 按 Host 分流：管理端域名给静态文件和同源 /api/，
+# 发布端域名转给 lowcode-release:3000，后端域名转给 lowcode-api:3000。
+#
+# 两个网络：
+#   - lowcode-internal：本项目三个容器之间的内网，lowcode-release 只在这里。
+#   - uc-docker-net-shared：lowcode-web 接入它接收边缘转发；lowcode-api 接入它访问服务器上已有的
+#     MySQL（ucloud-mysql）和 Redis（ucloud-redis）。共享网络上还有别的项目，跨服务访问一律用
+#     lowcode- 开头的容器名，不用 web、api 这种可能重名的服务名。
+# 每个服务只拿到 environment 里列出的键；新增配置键要同时改 .env.example 和这里。
+
+services:
+  web:
+    image: lowcode-web:latest
+    container_name: lowcode-web
+    environment:
+      # 三个域名只在这里定；改了重建 lowcode-web 即可，不用重新打包。要和 edge-caddy 站点片段一致。
+      WEB_DOMAIN: ${WEB_DOMAIN:-lowcode-web.codexu-studio.com}
+      RELEASE_DOMAIN: ${RELEASE_DOMAIN:-lowcode-release.codexu-studio.com}
+      API_DOMAIN: ${API_DOMAIN:-lowcode-api.codexu-studio.com}
+    depends_on:
+      - api
+      - release
+    networks:
+      - internal
+      - shared
+    restart: unless-stopped
+
+  release:
+    image: lowcode-release:latest
+    container_name: lowcode-release
+    environment:
+      # 服务端渲染在内网直连后端，不绕公网。
+      RELEASE_INTERNAL_API_BASE_URL: http://lowcode-api:3000/api
+    depends_on:
+      - api
+    networks:
+      - internal
+    restart: unless-stopped
+
+  api:
+    image: lowcode-api:latest
+    container_name: lowcode-api
+    environment:
+      # 容器内固定监听 3000。
+      SERVER_PORT: "3000"
+      # 必填项缺失时后端启动即报错退出，日志里写着缺哪个键。
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      ALI_OSS_REGION: ${ALI_OSS_REGION}
+      ALI_OSS_ACCESSKEY_ID: ${ALI_OSS_ACCESSKEY_ID}
+      ALI_OSS_ACCESSKEY_SECRET: ${ALI_OSS_ACCESSKEY_SECRET}
+      ALI_OSS_BUCKET: ${ALI_OSS_BUCKET}
+      ALI_OSS_DOMAIN: ${ALI_OSS_DOMAIN}
+      JWT_SECRET: ${JWT_SECRET}
+      # AI 生成问卷：三个都不填时只关掉该功能。
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    networks:
+      - internal
+      - shared
+    restart: unless-stopped
+
+networks:
+  internal:
+    name: lowcode-internal
+  shared:
+    external: true
+    name: uc-docker-net-shared

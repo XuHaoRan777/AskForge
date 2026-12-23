@@ -1,0 +1,20 @@
+# 本机冒烟覆盖：本机没有服务器的共享网络、MySQL/Redis 容器和边缘代理。
+# 共享网络改成 Compose 自建的本地网络，lowcode-web 映射到本机 8080 当作边缘入口。
+# 用法（先 .\deploy\package.ps1 打好镜像；deploy/.env 已填好，本机冒烟时 MYSQL_HOST、REDIS_HOST
+# 改成 host.docker.internal，端口写本机映射端口）：
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml up -d
+# lowcode-web 按 Host 分流，用 curl 带 Host 头访问，例如：
+#   curl -H "Host: lowcode-web.codexu-studio.com" http://127.0.0.1:8080/
+#   curl -H "Host: lowcode-api.codexu-studio.com" "http://127.0.0.1:8080/api/is_question_data_posted?pageId=1&userId=1"
+#   curl -H "Host: lowcode-release.codexu-studio.com" http://127.0.0.1:8080/submit/1
+# 用完：docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml down
+
+services:
+  web:
+    ports:
+      - "127.0.0.1:8080:80"
+
+networks:
+  shared:
+    external: false
+    name: lowcode-local-shared

@@ -1,0 +1,15 @@
+# Docker 构建上下文：依赖与产物在镜像内重新生成；任何环境文件都不进入镜像。
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/.env*
+!**/.env.example
+.git
+.idea
+.vscode
+docs
+scripts
+deploy/*.tar
+deploy/.env
+packages/server/__temps__

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@source "../../../share/src";
+
+@layer base {
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+.ant-btn-primary {
+  background-color: #1a70f7;
+}
+
+.reset-heading-styles h1,
+.reset-heading-styles h2,
+.reset-heading-styles h3,
+.reset-heading-styles h4,
+.reset-heading-styles h5,
+.reset-heading-styles h6 {
+  font-size: revert !important;
+  font-weight: revert !important;
+}
+
+ol {
+  list-style: decimal;
+  margin-left: 20px;
+  padding: 10px 20px;
+}
+
+ul {
+  list-style: disc;
+  margin-left: 20px;
+  padding: 10px 20px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700; /* 粗体 */
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+h4 {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+h5 {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+h6 {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/*全局滚动条样式*/
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+}

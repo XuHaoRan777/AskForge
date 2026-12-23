@@ -1,0 +1,90 @@
+.release-content {
+  display: grid;
+  align-content: start;
+  gap: var(--lc-space-5);
+}
+
+.release-heading,
+.release-panel-heading,
+.release-share-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lc-space-4);
+}
+
+.release-heading h1,
+.release-panel-heading h2,
+.release-share-heading h2 {
+  margin: var(--lc-space-1) 0 0;
+  color: var(--lc-ink);
+  font-weight: 650;
+}
+
+.release-heading h1 { font-size: var(--lc-font-size-title); }
+.release-heading p { margin: var(--lc-space-2) 0 0; color: var(--lc-muted); }
+.release-eyebrow,
+.release-panel-kicker { color: var(--lc-muted); font-size: var(--lc-font-size-caption); font-weight: 600; }
+.release-eyebrow { color: var(--lc-primary); letter-spacing: .04em; }
+.release-panel-heading h2,
+.release-share-heading h2 { font-size: var(--lc-font-size-section); }
+
+.release-preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lc-space-2);
+  border: 1px solid var(--lc-line);
+  border-radius: 999px;
+  background: var(--lc-surface);
+  color: var(--lc-muted);
+  font-size: var(--lc-font-size-caption);
+  white-space: nowrap;
+}
+
+.release-preview-label { padding: var(--lc-space-1) var(--lc-space-2); background: var(--lc-surface-soft); }
+
+.release-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--lc-space-5);
+}
+
+.release-preview-panel,
+.release-share-panel {
+  min-width: 0;
+  border: 1px solid var(--lc-line);
+  border-radius: var(--lc-radius-panel);
+  background: var(--lc-surface);
+  box-shadow: var(--lc-shadow-card);
+}
+
+.release-preview-panel { overflow: hidden; }
+.release-panel-heading { min-height: 78px; padding: var(--lc-space-4) var(--lc-space-5); border-bottom: 1px solid var(--lc-line-soft); }
+.release-iframe-frame { height: 680px; overflow: hidden; background: var(--lc-surface-soft); }
+.release-iframe-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--lc-surface); }
+
+.release-share-panel { display: flex; flex-direction: column; align-items: stretch; padding: var(--lc-space-5); }
+.release-share-heading { justify-content: flex-start; }
+.release-share-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: var(--lc-radius-control); background: var(--lc-selection); color: var(--lc-primary); font-size: 19px; }
+.release-qr-frame { display: grid; width: 208px; height: 208px; place-items: center; align-self: center; margin-top: var(--lc-space-5); border: 1px solid var(--lc-line-soft); border-radius: var(--lc-radius-panel); background: var(--lc-surface); }
+.release-share-hint { margin: var(--lc-space-3) 0 var(--lc-space-5); color: var(--lc-muted); font-size: var(--lc-font-size-caption); text-align: center; }
+.release-link-block { display: grid; gap: var(--lc-space-2); min-width: 0; padding: var(--lc-space-3); border: 1px solid var(--lc-line); border-radius: var(--lc-radius-control); background: var(--lc-surface-soft); }
+.release-link-block > span { color: var(--lc-muted); font-size: var(--lc-font-size-caption); font-weight: 600; }
+.release-link-block a { overflow-wrap: anywhere; color: var(--lc-primary); font-size: var(--lc-font-size-caption); line-height: 1.5; }
+.release-open-button { display: flex; height: 44px; align-items: center; justify-content: center; gap: var(--lc-space-2); margin-top: var(--lc-space-4); border-radius: var(--lc-radius-control); }
+.release-external-note { display: flex; align-items: center; justify-content: center; gap: var(--lc-space-1); margin-top: var(--lc-space-2); color: var(--lc-subtle); font-size: var(--lc-font-size-caption); }
+
+@media (max-width: 900px) {
+  .release-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--lc-space-4); }
+  .release-share-panel { padding: var(--lc-space-4); }
+}
+
+@media (max-width: 700px) {
+  .release-layout { grid-template-columns: minmax(0, 1fr); }
+  .release-heading { align-items: flex-start; flex-direction: column; }
+  .release-heading h1 { font-size: var(--lc-font-size-card-title); }
+  .release-preview-panel { order: 2; }
+  .release-share-panel { order: 1; }
+  .release-iframe-frame { height: 520px; }
+}

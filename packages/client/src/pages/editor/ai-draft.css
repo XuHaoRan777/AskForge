@@ -1,0 +1,114 @@
+.ai-draft-modal .ai-draft-dialog {
+    display: flex;
+    flex-direction: column;
+    height: min(820px, calc(100dvh - 40px));
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.ai-draft-modal .ai-draft-header {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ai-draft-modal .ai-draft-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ai-draft-status {
+    flex-shrink: 0;
+    padding: 14px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    transition: background-color 180ms ease;
+}
+
+.ai-draft-status--error { background: #fff7ed; }
+.ai-draft-progress { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.ai-draft-progress .ant-tag { margin: 0; }
+.ai-draft-status p { margin: 8px 0 0; color: #475569; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+
+.ai-draft-tabs { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.ai-draft-tabs > .ant-tabs-nav { flex-shrink: 0; margin: 0; padding: 0 24px; }
+/* Ant Design 6 uses body-holder > body > content for each tab panel. */
+.ai-draft-tabs > .ant-tabs-body-holder {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+.ai-draft-tabs > .ant-tabs-body-holder > .ant-tabs-body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+.ai-draft-tabs > .ant-tabs-body-holder > .ant-tabs-body > .ant-tabs-content-active {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.ai-draft-subtabs > .ant-tabs-nav { background: #fafafa; }
+.ai-draft-subtabs > .ant-tabs-nav .ant-tabs-tab { padding-block: 10px; font-size: 13px; }
+.ai-draft-result-panel { display: flex; flex: 1; min-height: 0; }
+
+.ai-draft-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 20px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    animation: ai-draft-enter 160ms ease-out;
+}
+
+.ai-draft-section-heading { margin-bottom: 20px; }
+.ai-draft-section-heading h3 { margin: 0; color: #0f172a; font-size: 15px; font-weight: 600; }
+.ai-draft-section-heading p, .ai-draft-metadata { margin: 6px 0 16px; color: #64748b; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.ai-draft-page-preview { width: 100%; max-width: 380px; margin: 0 auto; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 8px; }
+.ai-draft-settings-hint { margin: -8px 0 12px; color: #64748b; font-size: 13px; line-height: 1.6; }
+.ai-draft-empty { display: grid; height: 100%; align-content: center; justify-items: center; gap: 16px; padding: 24px; color: #64748b; }
+.ai-draft-result-settings { min-width: 0; margin-top: 4px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+.ai-draft-result-settings:disabled { opacity: 0.6; }
+.ai-draft-score-grid, .ai-draft-rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.ai-draft-score-row { display: grid; grid-template-columns: minmax(0, 1fr) 88px; align-items: center; gap: 16px; padding: 8px 0; }
+.ai-draft-score-row + .ai-draft-score-row { border-top: 1px solid #f1f5f9; }
+.ai-draft-score-row > span { color: #475569; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.ai-draft-rule-grid .ant-form-item { margin-bottom: 14px; }
+.ai-draft-rule-grid .ant-form-item:last-child { margin-bottom: 0; }
+.ai-draft-rule-grid .ant-input-number { width: 100%; }
+.ai-draft-condition { min-width: 0; margin-top: 12px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; }
+.ai-draft-condition legend { padding-inline: 4px; color: #475569; font-size: 12px; }
+
+.ai-draft-modal .ai-draft-footer { flex-shrink: 0; margin: 0; padding: 14px 24px 18px; border-top: 1px solid #e2e8f0; background: #fff; }
+.ai-draft-apply-note { margin: 0 0 12px; text-align: left; color: #64748b; font-size: 12px; line-height: 1.6; }
+.ai-draft-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.ai-draft-modal .ai-draft-actions .ant-btn { width: 100%; margin: 0; padding-inline: 8px; }
+
+@keyframes ai-draft-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+    .ai-draft-modal { max-width: calc(100vw - 16px); padding-bottom: 0; }
+    .ai-draft-modal .ai-draft-dialog { height: calc(100dvh - 24px); }
+    .ai-draft-modal .ai-draft-header, .ai-draft-status, .ai-draft-scroll, .ai-draft-modal .ai-draft-footer { padding-inline: 16px; }
+    .ai-draft-tabs > .ant-tabs-nav { padding-inline: 16px; }
+    .ai-draft-score-grid, .ai-draft-rule-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-draft-scroll { animation: none; }
+    .ai-draft-status { transition: none; }
+}
